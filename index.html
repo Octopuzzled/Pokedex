@@ -5,9 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokedex Light</title>
     <link rel="stylesheet" href="./styles/style.css">
-    <script src="./scripts/script.js"></script>
+    <script src="./scripts/script.js" defer></script>
 </head>
 <body>
-    
+
+    <header class="site-header">
+        <span class="site-logo-ball" aria-hidden="true"></span>
+        <div>
+            <h1 class="site-title">Pokedex Light</h1>
+        </div>
+    </header>
+
+    <main class="site-main">
+
+        <!-- Cards from JS go here -->
+        <section id="pokemon-list" class="pokemon-list" aria-label="List of Pokemon"></section>
+
+        <div class="load-more-area">
+            <button id="load-more-button" class="load-more-button" type="button">Load more</button>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>PokeAPI</p>
+    </footer>
+
+
+    <!-- ================================================================
+         VORLAGE für eine Karte in der Liste.
+         Die Typ-Klasse (z.B. type-grass) kommt aus der API: "type-" + Typname
+         ================================================================ -->
+    <template id="pokemon-card-template">
+        <button class="pokemon-card type-grass" type="button" data-pokemon-id="1">
+            <span class="pokemon-card-tape" aria-hidden="true"></span>
+            <span class="pokemon-card-number">#001</span>
+            <span class="pokemon-card-image-circle">
+                <img class="pokemon-card-image" src="" alt="Bulbasaur">
+            </span>
+            <span class="pokemon-card-name">Bulbasaur</span>
+            <span class="pokemon-card-types">
+                <span class="type-badge type-grass">grass</span>
+                <span class="type-badge type-poison">poison</span>
+            </span>
+        </button>
+    </template>
+
+<!-- Dialog -->
+
 </body>
 </html>
