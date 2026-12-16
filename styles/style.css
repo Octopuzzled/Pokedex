@@ -1,9 +1,9 @@
 /* ==========================================================
-   POKEDEX LIGHT – Idee: Das Feldbuch eines Professors.
-   Karopapier, aufgeklebte Karten mit Klebeband, Stempel-Nummern.
+   POKEDEX LIGHT – Idea: A professor's field notebook.
+   Graph paper, cards stuck on with tape, stamped numbers.
    ========================================================== */
 
-/* ---------- 1. Grundwerte (Variablen) ---------- */
+/* ---------- 1. Base values (variables) ---------- */
 :root {
     --paper-color: #f6efdc;
     --paper-line-color: #e3d9bd;
@@ -15,11 +15,11 @@
     --shadow-soft: 0 4px 10px rgba(60, 40, 10, 0.18);
     --shadow-strong: 0 14px 28px rgba(60, 40, 10, 0.3);
 
-    /* Wird von den type-Klassen überschrieben */
+    /* Overridden by the type classes */
     --type-color: #a8a77a;
 }
 
-/* ---------- 2. Typ-Farben (Klasse = "type-" + Name aus der API) ---------- */
+/* ---------- 2. Type colors (class = "type-" + name from the API) ---------- */
 .type-normal {
     --type-color: #a8a77a;
 }
@@ -75,7 +75,7 @@
     --type-color: #d685ad;
 }
 
-/* ---------- 3. Reset und Seite ---------- */
+/* ---------- 3. Reset and page ---------- */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -91,7 +91,7 @@ body {
     font-family: "Trebuchet MS", "Segoe UI", sans-serif;
     color: var(--ink-color);
     background-color: var(--paper-color);
-    /* Karopapier aus zwei Linien-Verläufen */
+    /* Graph paper made from two line gradients */
     background-image:
         linear-gradient(var(--paper-line-color) 1px, transparent 1px),
         linear-gradient(90deg, var(--paper-line-color) 1px, transparent 1px);
@@ -103,7 +103,7 @@ button {
     cursor: pointer;
 }
 
-/* ---------- 4. Kopfbereich ---------- */
+/* ---------- 4. Header ---------- */
 .site-header {
     display: flex;
     align-items: center;
@@ -112,7 +112,7 @@ button {
     padding: 40px 20px 20px;
 }
 
-/* Pokeball nur aus CSS */
+/* Pokeball made with CSS only */
 .site-logo-ball {
     width: 64px;
     height: 64px;
@@ -151,21 +151,21 @@ button {
     font-style: italic;
 }
 
-/* ---------- 5. Hauptbereich und Ladeanzeige ---------- */
+/* ---------- 5. Main area and loading indicator ---------- */
 .site-main {
     max-width: 1100px;
     margin: 0 auto;
     padding: 20px 20px 40px;
 }
 
-/* ---------- 6. Liste mit den Karten ---------- */
+/* ---------- 6. List of cards ---------- */
 .pokemon-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 34px 26px;
 }
 
-/* Jede Karte ist ein <button> – so ist sie auch per Tastatur klickbar */
+/* Each card is a <button> – so it is also clickable with the keyboard */
 .pokemon-card {
     position: relative;
     display: flex;
@@ -176,7 +176,7 @@ button {
     border: none;
     border-radius: 6px;
     background-color: var(--card-color);
-    /* Farbiger Streifen unten in der Typ-Farbe */
+    /* Colored stripe at the bottom in the type color */
     border-bottom: 10px solid var(--type-color);
     box-shadow: var(--shadow-soft);
     color: var(--ink-color);
@@ -185,7 +185,7 @@ button {
         box-shadow 0.25s ease;
 }
 
-/* Jede Karte hängt leicht schief, wie von Hand aufgeklebt */
+/* Each card hangs slightly crooked, as if stuck on by hand */
 .pokemon-card:nth-child(3n + 1) {
     transform: rotate(-2deg);
 }
@@ -208,7 +208,7 @@ button {
     outline-offset: 4px;
 }
 
-/* Klebestreifen oben */
+/* Piece of tape at the top */
 .pokemon-card-tape {
     position: absolute;
     top: -12px;
@@ -220,7 +220,7 @@ button {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
-/* Nummer wie ein Stempel */
+/* Number like a stamp */
 .pokemon-card-number {
     position: absolute;
     top: 12px;
@@ -243,7 +243,7 @@ button {
     height: 130px;
     margin-top: 10px;
     border-radius: 50%;
-    /* Kreis mit Typ-Farbe, innen heller */
+    /* Circle in the type color, lighter inside */
     background: radial-gradient(circle, #ffffff 0%, var(--type-color) 130%);
     transition: transform 0.25s ease;
 }
@@ -272,7 +272,7 @@ button {
     gap: 6px;
 }
 
-/* ---------- 7. Typ-Abzeichen (Liste und Dialog) ---------- */
+/* ---------- 7. Type badges (list and dialog) ---------- */
 .type-badge {
     padding: 3px 12px;
     border-radius: 999px;
@@ -285,7 +285,7 @@ button {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
-/* ---------- 8. "Mehr entdecken"-Button ---------- */
+/* ---------- 8. "Load more" button ---------- */
 .load-more-area {
     display: flex;
     justify-content: center;
@@ -317,7 +317,7 @@ button {
     box-shadow: 0 0 0 var(--ink-color);
 }
 
-/* ---------- 9. Fußbereich ---------- */
+/* ---------- 9. Footer ---------- */
 .site-footer {
     padding: 20px;
     text-align: center;
@@ -326,5 +326,5 @@ button {
 }
 
 /* ==========================================================
-   10. DIALOG – die große Forscherkarte
+   10. DIALOG – the big researcher card
    ========================================================== */

@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokedex Light</title>
     <link rel="stylesheet" href="./styles/style.css">
+    <script src="./scripts/templates.js"></script>
     <script src="./scripts/script.js" defer></script>
 </head>
-<body>
+<body onload="init()">
 
     <header class="site-header">
         <span class="site-logo-ball" aria-hidden="true"></span>
@@ -22,7 +23,7 @@
         <section id="pokemon-list" class="pokemon-list" aria-label="List of Pokemon"></section>
 
         <div class="load-more-area">
-            <button id="load-more-button" class="load-more-button" type="button">Load more</button>
+            <button id="load-more-button" class="load-more-button" type="button" onclick="showNextPokemon()">Load more</button>
         </div>
     </main>
 
@@ -32,8 +33,8 @@
 
 
     <!-- ================================================================
-         VORLAGE für eine Karte in der Liste.
-         Die Typ-Klasse (z.B. type-grass) kommt aus der API: "type-" + Typname
+         TEMPLATE for one card in the list.
+         The type class (e.g. type-grass) comes from the API: "type-" + type name
          ================================================================ -->
     <template id="pokemon-card-template">
         <button class="pokemon-card type-grass" type="button" data-pokemon-id="1">
