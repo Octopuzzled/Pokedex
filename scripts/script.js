@@ -7,6 +7,8 @@ const PAGE_SIZE = 30;
 const MAX_SEARCH_RESULTS = 40;
 
 let allPokemon = []; // all names + URLs from API
+let pokemonCache = {}; // details of already loaded pokemon, key = URL
+let evolutionCache = {}; // already loaded evolutions
 let shownCount = 0; // how many pokemon are already shown on main paige
 let isLoading = false; // true while pokemon are being fetched
 
@@ -30,9 +32,12 @@ async function loadAllPokemon() {
 
 // Gets the details (images, types, ...) for one pokemon
 async function getPokemonDetails(pokemonUrl) {
+   if (pokemonCache[pokemonUrl]) return pokemonCache[pokemonUrl];
     try {
         const response = await fetch(pokemonUrl);
-        return await response.json();
+        const details = await response.json();
+        pokemonCache[pokemonUrl] = details;
+        return details;
     } catch (error) {
         console.error(error);
     }
