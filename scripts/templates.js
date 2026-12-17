@@ -1,3 +1,11 @@
+function getSearchHintTemplate() {
+    return `<p class="search-hint">Please enter at least 3 letters.</p>`;
+}
+
+function getNotFoundTemplate() {
+    return `<p data-id="not-found">No match found.</p>`;
+}
+
 function getPokemonCardTemplate(pokemon) {
     let mainType = pokemon.types[0].type.name;
     let typeBadges = "";
@@ -14,7 +22,7 @@ function getPokemonCardTemplate(pokemon) {
                 <span class="pokemon-card-image-circle">
                     <img class="pokemon-card-image" src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}">
                 </span>
-                <span class="pokemon-card-name">${pokemon.name}</span>
+                <span class="pokemon-card-name">${pokemon.name.toUpperCase()}</span>
                 <span class="pokemon-card-types">${typeBadges}</span>
             </button>
         </li>

@@ -1,8 +1,14 @@
 const POKEMON_LIST_REF = document.getElementById("pokemon-list");
+const LOADING_INDICATOR_REF = document.getElementById("loading-indicator");
+const LOAD_MORE_BUTTON_REF = document.getElementById("load-more-button");
+const SEARCH_INPUT_REF = document.getElementById("searchbar");
+const SEARCH_MESSAGE_REF = document.getElementById("search-message");
 const PAGE_SIZE = 30;
+const MAX_SEARCH_RESULTS = 40;
 
-let allPokemon = [];   // all names + URLs from API
-let shownCount = 0;    // how many pokemon are already shown on main paige
+let allPokemon = []; // all names + URLs from API
+let shownCount = 0; // how many pokemon are already shown on main paige
+let isLoading = false; // true while pokemon are being fetched
 
 async function init() {
     await loadAllPokemon();
@@ -34,12 +40,93 @@ async function getPokemonDetails(pokemonUrl) {
 
 // Shows the next 30 Pokemon (also used for "Load more"-Button)
 async function showNextPokemon() {
-    let nextPokemon = allPokemon.slice(shownCount, shownCount + PAGE_SIZE);
+    if (isLoading) return;
+    setLoading(true);
 
-    for (let i = 0; i < nextPokemon.length; i++) {
-        let details = await getPokemonDetails(nextPokemon[i].url);
-        POKEMON_LIST_REF.innerHTML += getPokemonCardTemplate(details);
+    try {
+        let nextPokemon = allPokemon.slice(shownCount, shownCount + PAGE_SIZE);
+        let requests = nextPokemon.map((pokemon) =>
+            getPokemonDetails(pokemon.url),
+        );
+        let detailsList = await Promise.all(requests);
+
+        renderPokemonCards(detailsList);
+        shownCount += nextPokemon.length;
+    } finally {
+        setLoading(false);
     }
+}
 
-    shownCount += nextPokemon.length;
+function renderPokemonCards(detailsList) {
+    for (let i = 0; i < detailsList.length; i++) {
+        if (detailsList[i] != undefined) {
+            POKEMON_LIST_REF.innerHTML += getPokemonCardTemplate(
+                detailsList[i],
+            );
+        }
+    }
+}
+
+// Shows/hides the loading indicator and blocks the "Load more"-Button meanwhile
+function setLoading(loading) {
+    isLoading = loading;
+    LOADING_INDICATOR_REF.hidden = !loading;
+    LOAD_MORE_BUTTON_REF.disabled = loading;
+}
+
+// Called when the search form is submitted (button click or Enter)
+function search(event) {
+    event.preventDefault();
+    if (isLoading) return;
+    let input = SEARCH_INPUT_REF.value.trim().toLowerCase();
+    SEARCH_MESSAGE_REF.innerHTML = "";
+
+    if (input.length === 0) return resetPokemonList();
+    if (input.length < 3) {
+        SEARCH_MESSAGE_REF.innerHTML = getSearchHintTemplate();
+        return;
+    }
+    showSearchResults(findPokemonByName(input));
+}
+
+function findPokemonByName(input) {
+    let matches = allPokemon.filter((pokemon) => pokemon.name.includes(input));
+    return matches.slice(0, MAX_SEARCH_RESULTS);
+}
+
+async function showSearchResults(searchList) {
+    setLoading(true);
+    try {
+        let requests = searchList.map((pokemon) =>
+            getPokemonDetails(pokemon.url),
+        );
+        let detailsList = await Promise.all(requests);
+
+        POKEMON_LIST_REF.innerHTML = "";
+        LOAD_MORE_BUTTON_REF.hidden = true;
+        if (detailsList.length < 1) {
+            SEARCH_MESSAGE_REF.innerHTML = getNotFoundTemplate();
+        }
+        renderPokemonCards(detailsList);
+    } finally {
+        setLoading(false);
+    }
+}
+
+// Logo click: clears the search and shows the first Pokemon again
+function goToStartPage(event) {
+    event.preventDefault();
+    if (isLoading) return;
+    SEARCH_INPUT_REF.value = "";
+    SEARCH_MESSAGE_REF.innerHTML = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    resetPokemonList();
+}
+
+// Back to the normal list (empty search field)
+async function resetPokemonList() {
+    POKEMON_LIST_REF.innerHTML = "";
+    shownCount = 0;
+    LOAD_MORE_BUTTON_REF.hidden = false;
+    await showNextPokemon();
 }

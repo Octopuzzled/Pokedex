@@ -11,18 +11,29 @@
 <body onload="init()">
 
     <header class="site-header">
-        <span class="site-logo-ball" aria-hidden="true"></span>
+        <a class="site-logo-link" href="./index.html" onclick="goToStartPage(event)" aria-label="Back to start page"><span class="site-logo-ball" aria-hidden="true"></span></a>
         <div>
             <h1 class="site-title">Pokedex Light</h1>
         </div>
+        <form class="search-form" role="search" onsubmit="search(event)">
+            <input id="searchbar" class="search-input" data-id="search-input" type="text" placeholder="Search pokemon.." aria-label="Search Pokemon by name">
+            <button class="search-button" data-id="search-button" type="submit" aria-label="Search">Search</button>
+        </form>
     </header>
 
     <main class="site-main">
+
+        <!-- Hint / "No match found." from JS goes here -->
+        <div id="search-message" class="search-message" role="status"></div>
 
         <!-- Cards from JS go here -->
         <ul id="pokemon-list" class="pokemon-list" aria-label="List of Pokemon"></ul>
 
         <div class="load-more-area">
+            <div id="loading-indicator" class="loading-indicator" role="status" aria-live="polite" hidden>
+                <span class="pokeball-spinner" aria-hidden="true"></span>
+                <span class="loading-text">Loading Pokemon…</span>
+            </div>
             <button id="load-more-button" class="load-more-button" type="button" onclick="showNextPokemon()">Load more</button>
         </div>
     </main>
@@ -30,28 +41,6 @@
     <footer class="site-footer">
         <p>PokeAPI</p>
     </footer>
-
-
-    <!-- ================================================================
-         TEMPLATE for one card in the list.
-         The type class (e.g. type-grass) comes from the API: "type-" + type name
-         ================================================================ -->
-    <template id="pokemon-card-template">
-        <li>
-            <button class="pokemon-card type-grass" type="button" data-pokemon-id="1">
-                <span class="pokemon-card-tape" aria-hidden="true"></span>
-                <span class="pokemon-card-number">#001</span>
-                <span class="pokemon-card-image-circle">
-                    <img class="pokemon-card-image" src="" alt="Bulbasaur">
-                </span>
-                <span class="pokemon-card-name">Bulbasaur</span>
-                <span class="pokemon-card-types">
-                    <span class="type-badge type-grass">grass</span>
-                    <span class="type-badge type-poison">poison</span>
-                </span>
-            </button>
-        </li>
-    </template>
 
 <!-- Dialog -->
 
