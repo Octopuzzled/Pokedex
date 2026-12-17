@@ -163,11 +163,15 @@ button {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
     gap: 34px 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-/* Each card is a <button> – so it is also clickable with the keyboard */
+/* Each card is a <button> inside a <li> – so it is also clickable with the keyboard */
 .pokemon-card {
     position: relative;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -186,13 +190,13 @@ button {
 }
 
 /* Each card hangs slightly crooked, as if stuck on by hand */
-.pokemon-card:nth-child(3n + 1) {
+:where(.pokemon-list li):nth-child(3n + 1) > .pokemon-card {
     transform: rotate(-2deg);
 }
-.pokemon-card:nth-child(3n + 2) {
+:where(.pokemon-list li):nth-child(3n + 2) > .pokemon-card {
     transform: rotate(1.5deg);
 }
-.pokemon-card:nth-child(3n) {
+:where(.pokemon-list li):nth-child(3n) > .pokemon-card {
     transform: rotate(-0.8deg);
 }
 

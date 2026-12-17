@@ -2,7 +2,7 @@ const POKEMON_LIST_REF = document.getElementById("pokemon-list");
 const PAGE_SIZE = 30;
 
 let allPokemon = [];   // all names + URLs from API
-let shownCount = 0;    // how many pokemon are already shown
+let shownCount = 0;    // how many pokemon are already shown on main paige
 
 async function init() {
     await loadAllPokemon();
