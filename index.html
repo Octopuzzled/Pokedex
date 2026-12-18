@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokedex Light</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
     <link rel="stylesheet" href="./styles/style.css">
     <script src="./scripts/templates.js"></script>
     <script src="./scripts/script.js" defer></script>
@@ -16,8 +17,8 @@
             <h1 class="site-title">Pokedex Light</h1>
         </div>
         <form class="search-form" role="search" onsubmit="search(event)">
-            <input id="searchbar" class="search-input" data-id="search-input" type="text" placeholder="Search pokemon.." aria-label="Search Pokemon by name">
-            <button class="search-button" data-id="search-button" type="submit" aria-label="Search">Search</button>
+            <input id="searchbar" class="search-input" type="text" placeholder="Search pokemon.." aria-label="Search Pokemon by name">
+            <button class="search-button" type="submit" aria-label="Search">Search</button>
         </form>
     </header>
 
@@ -45,7 +46,7 @@
     <!-- ================================================================
          DIALOG (large view). JS fills in the real data.
          ================================================================ -->
-    <dialog id="dialog" class="pokemon-dialog" data-id="dialog" aria-labelledby="dialog-pokemon-name" onclick="closeOnBackdrop(event)">
+    <dialog id="dialog" class="pokemon-dialog" aria-labelledby="dialog-pokemon-name" onclick="closeOnBackdrop(event)">
         
     </dialog>
 

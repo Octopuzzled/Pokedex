@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <title>Pokedex Light</title>
+    <defs>
+        <clipPath id="ball">
+            <circle cx="32" cy="32" r="29" />
+        </clipPath>
+    </defs>
+
+    <!-- Red top, white bottom, dark band (same colors as the logo in the header) -->
+    <g clip-path="url(#ball)">
+        <rect width="64" height="32" fill="#e63946" />
+        <rect y="32" width="64" height="32" fill="#fffdf6" />
+        <rect y="28" width="64" height="8" fill="#2b2a33" />
+    </g>
+    <circle cx="32" cy="32" r="29" fill="none" stroke="#2b2a33" stroke-width="5" />
+
+    <!-- Center button -->
+    <circle cx="32" cy="32" r="9" fill="#fffdf6" stroke="#2b2a33" stroke-width="5" />
+
+    <!-- Little shine -->
+    <path d="M14 23 A20 20 0 0 1 24 14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+</svg>

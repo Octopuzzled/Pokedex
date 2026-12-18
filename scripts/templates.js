@@ -3,7 +3,7 @@ function getSearchHintTemplate() {
 }
 
 function getNotFoundTemplate() {
-    return `<p data-id="not-found">No match found.</p>`;
+    return `<p>No match found.</p>`;
 }
 
 function getTypeBadgesTemplate(pokemon) {
@@ -58,9 +58,9 @@ function getDialogContentTemplate(pokemon) {
   let typeBadges = getTypeBadgesTemplate(pokemon);
   return `
     
-        <div class="dialog-card type-${mainType}" data-id="overlay-pokemon-name">
+        <div class="dialog-card type-${mainType}">
 
-            <button class="dialog-close-button" data-id="close-dialog-button" type="button" aria-label="Close dialog" onclick="closeDialog()">
+            <button class="dialog-close-button" type="button" aria-label="Close dialog" onclick="closeDialog()">
                 <span aria-hidden="true">✕</span>
             </button>
 
@@ -72,7 +72,7 @@ function getDialogContentTemplate(pokemon) {
                     <span class="dialog-types">${typeBadges}</span>
                 </div>
                 <span class="dialog-image-circle">
-                    <img class="dialog-image" data-id="dialog-image" src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}">
+                    <img class="dialog-image" src="${pokemon.sprites.other["official-artwork"].front_default}" alt="${pokemon.name}">
                 </span>
             </header>
 
@@ -112,8 +112,8 @@ function getDialogContentTemplate(pokemon) {
             </div>
 
             <div class="dialog-nav">
-                <button class="dialog-nav-button" data-id="prev-button" type="button" aria-label="Previous Pokemon"><span aria-hidden="true">←</span></button>
-                <button class="dialog-nav-button" data-id="next-button" type="button" aria-label="Next Pokemon"><span aria-hidden="true">→</span></button>
+                <button class="dialog-nav-button" id="prev-button" type="button" aria-label="Previous Pokemon" onclick="showAdjacentPokemon(-1)"><span aria-hidden="true">←</span></button>
+                <button class="dialog-nav-button" id="next-button" type="button" aria-label="Next Pokemon" onclick="showAdjacentPokemon(1)"><span aria-hidden="true">→</span></button>
             </div>
           </div>
 

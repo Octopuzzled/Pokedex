@@ -13,6 +13,7 @@ let pokemonCache = {}; // details of already loaded pokemon, key = URL
 let evolutionCache = {}; // already loaded evolutions
 let shownCount = 0; // how many pokemon are already shown on main paige
 let isLoading = false; // true while pokemon are being fetched
+let currentPokemonId = null; // id of the pokemon shown in the dialog
 
 async function init() {
     await loadAllPokemon();
@@ -142,8 +143,26 @@ function openDialog(id) {
     let pokemon = Object.values(pokemonCache).find((pokemon) => pokemon.id === id);
     if (!pokemon) return;
 
+    currentPokemonId = id;
     DIALOG_REF.innerHTML = getDialogContentTemplate(pokemon);
-    DIALOG_REF.showModal();
+    if (!DIALOG_REF.open) DIALOG_REF.showModal();
+}
+
+// Prev/next arrows: step = -1 (previous) or 1 (next), goes around at the ends
+function showAdjacentPokemon(step) {
+    let ids = getShownPokemonIds();
+    let index = ids.indexOf(currentPokemonId);
+    let newIndex = (index + step + ids.length) % ids.length;
+
+    openDialog(ids[newIndex]);
+    let buttonName = step < 0 ? "prev-button" : "next-button";
+    document.getElementById(buttonName).focus();
+}
+
+// IDs of the cards that are currently shown in the list (also fits to search results)
+function getShownPokemonIds() {
+    let cards = POKEMON_LIST_REF.querySelectorAll("[data-pokemon-id]");
+    return Array.from(cards).map((card) => Number(card.dataset.pokemonId));
 }
 
 function closeDialog() {
