@@ -469,3 +469,372 @@ button {
 /* ==========================================================
    10. DIALOG – the big researcher card
    ========================================================== */
+
+/* The <dialog> fills the whole screen; ::backdrop is the dark transparent overlay.
+   A click on the dialog itself (not on the card) = click next to the card. */
+.pokemon-dialog {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: var(--ink-color);
+}
+
+.pokemon-dialog[open] {
+    display: grid;
+    place-items: center;
+}
+
+.pokemon-dialog::backdrop {
+    background-color: rgba(43, 42, 51, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+/* Background not scrollable while a dialog is open */
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+/* The card itself */
+.dialog-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 440px;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow: hidden;
+    border-radius: 8px;
+    border-bottom: 10px solid var(--type-color);
+    background-color: var(--card-color);
+    box-shadow: var(--shadow-strong);
+    animation: dialog-pop 0.25s ease;
+}
+
+@keyframes dialog-pop {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+}
+
+/* Colored top part */
+.dialog-header {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 34px 20px 22px;
+    background-color: var(--type-color);
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.dialog-tape {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    width: 90px;
+    height: 24px;
+    background-color: var(--tape-color);
+    transform: translateX(-50%) rotate(-2deg);
+}
+
+.dialog-number {
+    grid-column: 1;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.dialog-name {
+    grid-column: 1;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.dialog-types {
+    grid-column: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.dialog-image-circle {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.dialog-image {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Close button */
+.dialog-close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--ink-color);
+    border-radius: 50%;
+    background-color: var(--card-color);
+    color: var(--ink-color);
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1;
+    box-shadow: 2px 2px 0 var(--ink-color);
+}
+
+.dialog-close-button:hover {
+    background-color: var(--accent-red);
+    color: #fff;
+}
+
+/* White lower part with tabs and panels */
+.dialog-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 14px 20px 0;
+}
+
+.dialog-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 2px solid var(--paper-line-color);
+}
+
+.dialog-tab {
+    padding: 8px 12px;
+    border: none;
+    border-bottom: 4px solid transparent;
+    background: transparent;
+    color: var(--ink-soft-color);
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+.dialog-tab:hover {
+    color: var(--ink-color);
+}
+
+.dialog-tab[aria-selected="true"] {
+    border-bottom-color: var(--type-color);
+    color: var(--ink-color);
+}
+
+/* Only the panels scroll if the screen is too small */
+.dialog-panel {
+    min-height: 190px;
+    padding: 16px 0;
+    overflow-y: auto;
+}
+
+/* About */
+.about-list {
+    display: grid;
+    gap: 12px;
+}
+
+.about-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px;
+}
+
+.about-row dt {
+    color: var(--ink-soft-color);
+}
+
+.about-row dd {
+    font-weight: bold;
+}
+
+/* For the ability names from the API (they are lowercase) */
+.about-abilities {
+    text-transform: capitalize;
+}
+
+/* Base stats */
+.stat-list {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+}
+
+.stat-row {
+    display: grid;
+    grid-template-columns: 86px 36px 1fr;
+    align-items: center;
+    gap: 8px;
+}
+
+.stat-name {
+    color: var(--ink-soft-color);
+    font-size: 0.9rem;
+}
+
+.stat-value {
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    text-align: right;
+}
+
+.stat-bar {
+    height: 10px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--paper-line-color);
+}
+
+.stat-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--type-color);
+}
+
+/* Evolution chain */
+.evolution-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 22px;
+    list-style: none;
+}
+
+.evolution-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Little arrow between two evolutions */
+.evolution-item + .evolution-item::before {
+    content: "→";
+    position: absolute;
+    left: -20px;
+    top: 36%;
+    color: var(--ink-soft-color);
+    font-size: 1.2rem;
+}
+
+.evolution-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+.evolution-name {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Prev / next arrows */
+.dialog-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px 14px;
+}
+
+.dialog-nav-button {
+    width: 46px;
+    height: 46px;
+    border: 3px solid var(--ink-color);
+    border-radius: 50%;
+    background-color: var(--card-color);
+    color: var(--ink-color);
+    font-size: 1.4rem;
+    line-height: 1;
+    box-shadow: 3px 3px 0 var(--ink-color);
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.dialog-nav-button:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink-color);
+}
+
+.dialog-nav-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ink-color);
+}
+
+.dialog-close-button:focus-visible,
+.dialog-tab:focus-visible,
+.dialog-nav-button:focus-visible {
+    outline: 3px solid var(--ink-color);
+    outline-offset: 3px;
+}
+
+/* Small screens (down to 320px) */
+@media (max-width: 420px) {
+    .dialog-header {
+        grid-template-columns: 1fr;
+        padding: 30px 16px 18px;
+    }
+
+    .dialog-image-circle {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: center;
+        width: 110px;
+        height: 110px;
+    }
+
+    .dialog-image {
+        width: 96px;
+        height: 96px;
+    }
+
+    .dialog-name {
+        font-size: 1.5rem;
+        padding-right: 40px;
+    }
+
+    .dialog-body {
+        padding: 10px 14px 0;
+    }
+
+    .dialog-nav {
+        padding: 8px 14px 12px;
+    }
+
+    .stat-row {
+        grid-template-columns: 70px 32px 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dialog-card {
+        animation: none;
+    }
+}

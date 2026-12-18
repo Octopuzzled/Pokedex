@@ -3,8 +3,10 @@ const LOADING_INDICATOR_REF = document.getElementById("loading-indicator");
 const LOAD_MORE_BUTTON_REF = document.getElementById("load-more-button");
 const SEARCH_INPUT_REF = document.getElementById("searchbar");
 const SEARCH_MESSAGE_REF = document.getElementById("search-message");
+const DIALOG_REF = document.getElementById("dialog");
 const PAGE_SIZE = 30;
 const MAX_SEARCH_RESULTS = 40;
+const MAX_STAT_VALUE = 255;
 
 let allPokemon = []; // all names + URLs from API
 let pokemonCache = {}; // details of already loaded pokemon, key = URL
@@ -32,7 +34,7 @@ async function loadAllPokemon() {
 
 // Gets the details (images, types, ...) for one pokemon
 async function getPokemonDetails(pokemonUrl) {
-   if (pokemonCache[pokemonUrl]) return pokemonCache[pokemonUrl];
+    if (pokemonCache[pokemonUrl]) return pokemonCache[pokemonUrl];
     try {
         const response = await fetch(pokemonUrl);
         const details = await response.json();
@@ -134,4 +136,30 @@ async function resetPokemonList() {
     shownCount = 0;
     LOAD_MORE_BUTTON_REF.hidden = false;
     await showNextPokemon();
+}
+
+function openDialog(id) {
+    let pokemon = Object.values(pokemonCache).find((pokemon) => pokemon.id === id);
+    if (!pokemon) return;
+
+    DIALOG_REF.innerHTML = getDialogContentTemplate(pokemon);
+    DIALOG_REF.showModal();
+}
+
+function closeDialog() {
+    DIALOG_REF.close();
+}
+
+function closeOnBackdrop(event) {
+    if (event.target === DIALOG_REF) closeDialog();
+}
+
+function switchTab(name) {
+    let tabNames = ["about", "stats", "evolution"];
+
+    for (let i = 0; i < tabNames.length; i++) {
+        let isActive = tabNames[i] === name;
+        document.getElementById("tab-" + tabNames[i]).setAttribute("aria-selected", isActive);
+        document.getElementById("panel-" + tabNames[i]).hidden = !isActive;
+    }
 }
